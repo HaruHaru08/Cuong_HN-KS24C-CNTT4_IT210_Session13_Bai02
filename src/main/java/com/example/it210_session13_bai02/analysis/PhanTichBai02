@@ -1,0 +1,16 @@
+1. Tại sao Hibernate bắt buộc phải có @Id?
+Định danh duy nhất (Identity): Hibernate quản lý các đối tượng trong
+Persistence Context (bộ nhớ đệm). Để biết một đối tượng trong Java tương ứng
+với dòng nào dưới Database, nó cần một "khóa chính" (Primary Key).
+
+Trạng thái đối tượng: Nếu không có @Id, Hibernate không thể thực hiện
+các thao tác như update() hay delete() vì không xác định được chính xác
+bản ghi nào cần tác động.
+
+2. Cách cấu hình tên bảng khác với tên Class
+Mặc định, Hibernate sẽ lấy tên Class làm tên bảng. Để tùy chỉnh theo
+quy định của bệnh viện (viết thường, số nhiều), chúng ta sử dụng Annotation:
+@Table(name = "tên_bảng")
+
+Annotation này được đặt ngay trên đầu khai báo Class để chỉ định chính xác
+tên bảng trong Database mà Class đó ánh xạ vào.
